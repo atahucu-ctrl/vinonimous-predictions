@@ -13,7 +13,7 @@ liquidity (harga underlying YES; sisi NO beli di 1-bid_yes, jual di 1-ask_yes).
 Env: CT_API_KEY, RACE_COMMIT8, STATE_FILE. DRY_RUN=1 = tanpa order.
 client_order_id race: mf1.<RACE_COMMIT8>.<n> counter persisten STATE_FILE.
 """
-import json, os, time, urllib.request, urllib.error, urllib.parse
+import json, math, os, time, urllib.request, urllib.error, urllib.parse
 from datetime import datetime, timezone
 
 API = "https://api.predicted.gg/v1"
@@ -165,7 +165,7 @@ def place_order(state, symbol, side, qty, limit_price):
     coid = next_coid(state)
     body = {"client_order_id": coid, "symbol": symbol, "asset_class": "prediction",
             "side": side, "type": "limit", "qty": f"{qty:.2f}",
-            "limit_price": f"{limit_price:.3f}", "time_in_force": "gtc"}
+            "limit_price": f"{limit_price:.2f}", "time_in_force": "gtc"}
     if DRY:
         print(f"[dry] order {body}", flush=True)
         return 200, {"dry_run": True, "client_order_id": coid}
@@ -212,7 +212,7 @@ def cycle(state):
             reason = "near-resolution & <0.6"
         if reason and qty:
             print(f"exit {sym} px={px:.3f} entry={entry['price']:.3f} ({reason})", flush=True)
-            place_order(state, sym, "sell", qty, max(px - 0.01, 0.01))
+            place_order(state, sym, "sell", qty, max(math.floor(px * 100) / 100, 0.01))
             state["entries"].pop(sym, None)
             save_state(state)
 
@@ -244,7 +244,7 @@ def cycle(state):
             break
         notional = min(per_order, budget, ORDER_CAP * eq)
         qty = max(notional / buy, m["min_qty"])
-        st_o, resp = place_order(state, sym, "buy", qty, min(buy + 0.005, 0.975))
+        st_o, resp = place_order(state, sym, "buy", qty, min(math.ceil(buy * 100) / 100, 0.97))
         if st_o in (200, 201) or DRY:
             state.setdefault("entries", {})[sym] = {
                 "price": buy, "qty": qty, "ts": int(time.time())}

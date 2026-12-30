@@ -13,7 +13,8 @@ Detail: [STRATEGY.md](STRATEGY.md).
 Env: `CT_API_KEY`, `RACE_COMMIT8`, `STATE_FILE` (counter `client_order_id` persisten `mf1.<RACE_COMMIT8>.<n>`). `DRY_RUN=1` = validasi tanpa order.
 
 ```bash
-python3 main.py            # entrypoint: copy PREDICTED.json /bot -> /output, lalu bot
+python3 main.py            # sandbox entrypoint: copy PREDICTED.json -> /output lalu exit (<1 dtk)
+python3 python/main.py     # bot live (loop trading, di luar sandbox)
 DRY_RUN=1 DRY_RUN_ONCE=1 python3 python/main.py   # dry-run sekali
 ```
 
