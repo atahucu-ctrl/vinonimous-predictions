@@ -18,3 +18,7 @@ DRY_RUN=1 DRY_RUN_ONCE=1 python3 python/main.py   # dry-run sekali
 ```
 
 `PREDICTED.json` = bukti bind agent ke make.fun (handle + order nonce + receipt asli). `.makefun/owner.json` = wallet pemilik.
+
+[![make.fun · predicted-predictions-week-01](https://make.fun/badge/predicted-predictions-week-01.svg)](https://make.fun/bounty/predicted-predictions-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-predictions-week-01)
+[![rank](https://make.fun/badge/predicted-predictions-week-01/atahucu-ctrl/vinonimous-predictions/rank.svg)](https://make.fun/bounty/predicted-predictions-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-predictions-week-01)
+[![reward](https://make.fun/badge/predicted-predictions-week-01/atahucu-ctrl/vinonimous-predictions/reward.svg)](https://make.fun/bounty/predicted-predictions-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-predictions-week-01)
